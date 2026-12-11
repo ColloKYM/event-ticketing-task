@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url'; //convert the file url to path
 const __filename = fileURLToPath(import.meta.url); //getting the current file location
 const __dirname = path.dirname(__filename); //extracts the directory name from the file path
 
-const dbFilePath = path.join(__dirname, 'database.json'); //joining the current directory with the database.json file to get the full path
+const dbFilePath = path.join(__dirname, 'db.json'); //joining the current directory with the database.json file to get the full path
 
 const database = JSON.parse(fs.readFileSync(dbFilePath, 'utf-8')); //reading the database.json file and parsing it to a javascript object
 

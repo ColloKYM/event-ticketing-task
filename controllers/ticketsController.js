@@ -17,7 +17,7 @@ export const getTicketById = (req, res) => {
 }
 
 //delete an ticket
-export const deleteticket = (req, res) => {
+export const deleteTicket = (req, res) => {
     //ticket from the request params
     const ticketId = req.params.id
 

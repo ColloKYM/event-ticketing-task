@@ -6,7 +6,7 @@ const route = express.Router();
 
 route.get("/all-events", getAllEvents);
 route.get("/:id", getEventById);
-route.post("/add-user", addEvent);
+route.post("/add-event", addEvent);
 route.put("/update/:id", updateEvent);
 route.delete("/delete/:id", deleteEvent);
 
