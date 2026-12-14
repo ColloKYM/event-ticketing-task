@@ -3,7 +3,7 @@ const events = database.events
 
 //get all events
 export const getAllEvents = (req, res) => {
-  res.status(200).json(events);
+    res.status(200).json(events);
 };
 
 //get event by id
@@ -24,7 +24,7 @@ export const addEvent = (req, res) => {
     }
 
     const newEvent = {
-        id: events.length++,
+        id: events.length + 1,
         title,
         venue,
         date,
@@ -46,8 +46,8 @@ export const updateEvent = (req, res) => {
     const { id } = req.params
     const event = events.find((e) => e.id === Number(id))
 
-    if(!event) {
-        return res.status(404).json({ error: "Event not found"})
+    if (!event) {
+        return res.status(404).json({ error: "Event not found" })
     }
 
     const { newTitle, newVenue, newDate, newPrice, newCapacity } = req.body
@@ -78,7 +78,10 @@ export const deleteEvent = (req, res) => {
     const eventId = req.params.id
 
     const eventIndex = events.findIndex((event) => event.id === Number(eventId)) //returns index of the event
-
+    // Check if the event exists
+    if (eventIndex === -1) {
+        return res.status(404).json({ message: "Event not found" });
+    }
     const deletedEvent = events.splice(eventIndex, 1)
 
     return res.json({

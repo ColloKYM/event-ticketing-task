@@ -24,7 +24,7 @@ export const addUser = (req, res) => {
     }
 
     const newUser = {
-        id: users.length++,
+        id: users.length + 1,
         name,
         email
     }
@@ -43,8 +43,8 @@ export const updateUser = (req, res) => {
     const { id } = req.params
     const user = users.find((u) => u.id === Number(id))
 
-    if(!user) {
-        return res.status(404).json({ error: "User not found"})
+    if (!user) {
+        return res.status(404).json({ error: "User not found" })
     }
 
     const { newName, newEmail } = req.body
@@ -67,7 +67,10 @@ export const deleteUser = (req, res) => {
     const userId = req.params.id
 
     const userIndex = users.findIndex((user) => user.id === Number(userId)) //returns index of the user
-
+    // Check if the user exists
+    if (eventIndex === -1) {
+        return res.status(404).json({ message: "User not found" });
+    }
     const deletedUser = users.splice(userIndex, 1)
 
     return res.json({
